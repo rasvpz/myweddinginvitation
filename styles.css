@@ -164,7 +164,7 @@ h1 em, h2 em { color: var(--olive); font-weight: 400; }
 
 .route-animation {
   position: relative;
-  width: min(100%, 260px);
+  width: min(100%, 300px);
   height: 2rem;
   margin-top: .8rem;
 }
@@ -176,16 +176,16 @@ h1 em, h2 em { color: var(--olive); font-weight: 400; }
   top: 50%;
   right: 0;
   left: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--line) 10%, var(--line) 90%, transparent);
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(182, 56, 50, .4) 8%, rgba(182, 56, 50, .4) 92%, transparent);
 }
 
 .route-pin {
   position: absolute;
   top: 50%;
   left: 0;
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 1.75rem;
+  height: 1.75rem;
   color: var(--pin-red);
   transform: translate(-50%, -50%);
   animation: pin-travel 4s cubic-bezier(.45, 0, .2, 1) forwards;
@@ -201,6 +201,8 @@ h1 em, h2 em { color: var(--olive); font-weight: 400; }
   letter-spacing: .14em;
   text-transform: uppercase;
 }
+
+.final-route-caption { margin: -.9rem 0 1.1rem; }
 
 .venue {
   display: flex;
