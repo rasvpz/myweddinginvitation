@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f0e7">
+    <meta name="description" content="A little story, a lifetime together. Join us to celebrate our wedding.">
+    <title>A Story in the Making — Wedding Invitation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body data-state="playing">
+    <header class="topbar">
+      <a class="wordmark" href="#beginning" aria-label="Return to the beginning">A <span>&</span> A</a>
+      <button class="story-control" id="story-control" type="button" aria-pressed="false">
+        <span class="control-indicator" aria-hidden="true"></span>
+        <span id="control-label">Pause story</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="chapter opening" id="beginning" aria-labelledby="opening-title">
+        <p class="eyebrow opening-eyebrow">A story in the making</p>
+        <h1 class="opening-title" id="opening-title">It began<br>with a <em>hello.</em></h1>
+        <figure class="photo-frame opening-photo">
+          <img class="story-photo" src="Adam%201.jpeg" alt="A childhood photograph of the couple" fetchpriority="high" draggable="false">
+          <figcaption class="photo-caption"><span>Chapter one</span><span>Where it all began</span></figcaption>
+        </figure>
+        <p class="opening-note">Two little hearts. One beautiful story.</p>
+        <div class="route-animation" aria-label="Finding our way to forever">
+          <span class="route-line" aria-hidden="true"></span>
+          <span class="route-pin" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="presentation">
+              <path d="M12 22s8-7.2 8-13a8 8 0 1 0-16 0c0 5.8 8 13 8 13Z"></path>
+              <circle cx="12" cy="9" r="2.5"></circle>
+            </svg>
+          </span>
+        </div>
+        <p class="route-caption">And so our next chapter begins</p>
+      </section>
+
+      <section class="chapter venue" id="venue" aria-labelledby="venue-title" hidden>
+        <div class="chapter-heading">
+          <p class="eyebrow">The place we’ll say “I do”</p>
+          <h2 id="venue-title">Find our <em>wedding venue</em></h2>
+          <p class="section-copy">We can’t wait to celebrate this day with you.</p>
+        </div>
+        <div class="map-shell">
+          <iframe
+            title="Google Maps location for the wedding venue"
+            src="https://maps.google.com/maps?q=11.056593%2C76.151327&z=15&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <a class="text-link" href="https://www.google.com/maps/dir/?api=1&destination=11.056593%2C76.151327" target="_blank" rel="noopener noreferrer">
+          Open directions in Google Maps <span aria-hidden="true">↗</span>
+        </a>
+        <button class="continue-link" id="continue-story" type="button">Continue to our story <span aria-hidden="true">↓</span></button>
+      </section>
+
+      <section class="chapter memory" id="memory-one" aria-labelledby="memory-one-title" hidden>
+        <div class="memory-copy">
+          <p class="eyebrow">Chapter two · The promise</p>
+          <h2 id="memory-one-title">A moment<br>that changed <em>everything.</em></h2>
+          <p class="section-copy">A thousand little moments led us here.</p>
+        </div>
+        <figure class="photo-frame memory-photo">
+          <img class="story-photo" src="Adam2.jpeg" alt="The couple holding hands" loading="eager" draggable="false">
+          <figcaption class="photo-caption"><span>Together, always</span><span>From here on</span></figcaption>
+        </figure>
+      </section>
+
+      <section class="chapter memory memory-reverse" id="memory-two" aria-labelledby="memory-two-title" hidden>
+        <div class="memory-copy">
+          <p class="eyebrow">Chapter three · Our favorite place</p>
+          <h2>Every day,<br>choosing <em>you.</em></h2>
+          <p class="section-copy">The best is still ahead of us.</p>
+        </div>
+        <figure class="photo-frame memory-photo">
+          <img class="story-photo" src="Adam3.jpeg" alt="A portrait of the couple together" loading="eager" draggable="false">
+          <figcaption class="photo-caption"><span>Side by side</span><span>For all the days to come</span></figcaption>
+        </figure>
+      </section>
+
+      <section class="chapter finale" id="finale" aria-labelledby="finale-title" hidden>
+        <p class="eyebrow">The beginning of forever</p>
+        <h2 id="finale-title">With love,<br><em>we invite you.</em></h2>
+        <figure class="photo-frame finale-photo">
+          <img class="story-photo" src="image4.jpeg" alt="Wedding celebration invitation details" loading="eager" draggable="false">
+        </figure>
+        <p class="final-note">We would be honored to have you with us.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer"><span>Made with love</span><span aria-hidden="true">✳</span><span>For our favorite people</span></footer>
+    <p class="sr-only" id="story-status" aria-live="polite"></p>
+  </body>
+</html>
