@@ -169,7 +169,7 @@ h1 em, h2 em { color: var(--olive); font-weight: 400; }
   margin-top: .8rem;
 }
 
-.final-route { margin: -.3rem 0 1.4rem; }
+.opening-route { margin: -.7rem 0 .1rem; }
 
 .route-line {
   position: absolute;
@@ -202,7 +202,7 @@ h1 em, h2 em { color: var(--olive); font-weight: 400; }
   text-transform: uppercase;
 }
 
-.final-route-caption { margin: -.9rem 0 1.1rem; }
+.opening-route-caption { margin: -.8rem 0 1rem; }
 
 .venue {
   display: flex;

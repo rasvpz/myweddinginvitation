@@ -20,7 +20,6 @@ const story = {
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const chapterDuration = reduceMotion ? 12000 : 8000;
-const openingDuration = reduceMotion ? 0 : 4000;
 
 function preloadStoryImages() {
   const images = Array.from(document.querySelectorAll(".story-photo"));
@@ -68,16 +67,12 @@ function resumeStory() {
   if (story.state !== "paused") return;
   setState("playing");
 
-  if (story.phase === "opening") {
-    schedule(revealVenue, story.remaining || 0);
-  } else if (story.phase === "venue") {
+  if (story.phase === "venue") {
     schedule(revealFirstMemory, story.remaining || 0);
   } else if (story.phase === "first-memory") {
     schedule(() => revealMemory(1), story.remaining || 0);
   } else if (story.phase === "second-memory") {
     schedule(() => revealMemory(2), story.remaining || 0);
-  } else if (story.phase === "finale") {
-    schedule(completeStory, story.remaining || 0);
   }
 }
 
@@ -115,15 +110,12 @@ function revealMemory(index) {
   if (index === 2 && story.phase === "second-memory") {
     story.phase = "finale";
     revealChapter(chapters.finale, "The final invitation.");
-    schedule(completeStory, reduceMotion ? 0 : 4000);
+    story.phase = "completed";
+    setState("completed");
   }
 }
 
-function completeStory() {
-  if (story.state !== "playing" || story.phase !== "finale") return;
-  story.phase = "completed";
-  setState("completed");
-}
+document.querySelector(".opening .route-pin").addEventListener("animationend", revealVenue, { once: true });
 
 control.addEventListener("click", () => {
   if (story.state === "paused") resumeStory();
@@ -140,7 +132,10 @@ document.getElementById("continue-story").addEventListener("click", () => {
 
 preloadStoryImages().then(() => {
   document.querySelector(".opening").classList.add("is-revealed");
-  schedule(revealVenue, openingDuration);
+  if (reduceMotion) {
+    document.querySelector(".opening .route-pin").style.animation = "none";
+    revealVenue();
+  }
 }).catch((error) => {
   console.error("Could not prepare the invitation photos.", error);
 });
